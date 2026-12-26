@@ -1,4 +1,4 @@
-###Engel Curves from the BLS Consumer Expenditure Survey (2024)
+#Engel Curves from the BLS Consumer Expenditure Survey (2024)
 **Question:** How does the share of household spending on food, housing, and other categories change as income rises, and how precisely can we measure it?
 
 ![Engel curves by income decile](engel_curves.png)
@@ -24,7 +24,7 @@
 
 Full table: [`engel_elasticities_with_ci.csv`](engel_elasticities_with_ci.csv).
 
-## Data
+# Data
 
 BLS Consumer Expenditure Survey (CE), Public Use Microdata, Interview Survey, 2024 data year ([bls.gov/cex/pumd.htm](https://www.bls.gov/cex/pumd.htm)). I use the five `FMLI` (family-level) files: `fmli241x`, `fmli242`, `fmli243`, `fmli244`, `fmli251`.
 
@@ -34,7 +34,7 @@ BLS Consumer Expenditure Survey (CE), Public Use Microdata, Interview Survey, 20
 
 Income is imputed pre-tax family income (`FINCBTXM`). Survey weights are `FINLWT21`.
 
-## Method
+# Method
 
 1. **Build a calendar year of spending.** Each interview reports spending for the current quarter (CQ) and the previous quarter (PQ). To line up with calendar 2024, I use CQ only for the first file (its PQ is 2023), CQ + PQ for the middle files, and PQ only for the last file (its CQ is 2025). Quarterly spending is multiplied by 4 to annualize.
 2. **Budget shares.** Category annual spending divided by total annual spending.
@@ -54,12 +54,12 @@ $$
    where $\bar{w}$ is the weighted mean share. For food: 1 + (-0.0295 / 0.2114) ≈ 0.86.
 5. **Standard errors from BLS replicate weights.** Through 2024 data, BLS estimates variance with standard Balanced Repeated Replication (BRR) using 44 replicate weights ([BLS documentation](https://www.bls.gov/cex/ce-standarderrors.htm)). In the public files, replicate weights of zero are stored as blanks, so I recode blanks to 0. Regressions are run with `svyglm()` from the R `survey` package, and confidence intervals use the t distribution.
 
-## Data cleaning notes
+# Data cleaning notes
 
 - **Food definition changed mid-year.** After BLS's 2023 questionnaire redesign, the old food-at-home variable (`FDHOMECQ/PQ`) is empty in the later files. I use `FDHOME` in the first file and the replacement `GROCER` variable in the rest, plus `FDAWAY` (food away from home) throughout. `GROCER` includes some non-food grocery-store items.
 - **Mixed column types across files** were handled by reading everything as text and converting needed columns to numbers afterward.
 
-## Limitations
+# Limitations
 
 - **Groceries weren't measured the same way in every file**. The first data file defines groceries a little differently from the others. I haven't checked yet how much this changes the food results.
 - **I used income, not total spending.** Income can jump around from year to year (a bonus, a layoff), so one year's income may not show what a household can normally afford. Using total spending instead would give somewhat different elasticities.
@@ -69,7 +69,7 @@ $$
 - **Straight lines can't show curves.** Each category gets one slope,  so the model misses patterns like education's U-shape.
 - **This is a snapshot, not cause and effect.** I compared different households in a single year. The results show how richer and poorer households differ, not what would happen if one household got a raise.
 
-## Reproduce it
+# Reproduce it
 
 1. Download the 2024 Interview Survey CSV files from the [BLS PUMD page](https://www.bls.gov/cex/pumd.htm) and put the `fmli*.csv` files in `data/intrvw24/`.
 2. Install the R packages: `readr`, `dplyr`, `tidyr`, `ggplot2`, `scales`, `survey`.
@@ -77,7 +77,7 @@ $$
 
 Outputs: `engel_curves.png` and `engel_elasticities_with_ci.csv`.
 
-## Files
+# Files
 
 | File | What it is |
 |---|---|
@@ -85,7 +85,7 @@ Outputs: `engel_curves.png` and `engel_elasticities_with_ci.csv`.
 | `engel_curves.png` | Weighted Engel curves by income decile |
 | `engel_elasticities_with_ci.csv` | Slopes, elasticities, and 95% confidence intervals |
 
-## Possible extensions
+# Possible extensions
 
 - **Use total spending instead of income.** Re-run the regressions on log total expenditure and compare the elasticities. This is the textbook approach.
 - **Measure the food-definition break.** Compare average food share by input file within each income group, to see how much the change in the food variable matters.
