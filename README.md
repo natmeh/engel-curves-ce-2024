@@ -1,4 +1,5 @@
-##Engel Curves from the BLS Consumer Expenditure Survey (2024)
+# Engel Curves from the BLS Consumer Expenditure Survey (2024)
+
 **Question:** How does the share of household spending on food, housing, and other categories change as income rises, and how precisely can we measure it?
 
 ![Engel curves by income decile](engel_curves.png)
